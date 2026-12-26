@@ -40,6 +40,9 @@ jobs:
         runs-on: ${{ matrix.os }}
         env:
             MACOSX_DEPLOYMENT_TARGET: "11.0"
+            # setup-rust points gettext-sys at Homebrew's gettext on macOS. Link it
+            # statically, or the binary only loads on Macs with that formula installed.
+            GETTEXT_STATIC: "1"
         steps:
             - uses: actions/checkout@v6
             - uses: ./.github/actions/install-linux-dependencies
